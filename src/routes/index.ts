@@ -19,6 +19,7 @@ import {
     mdiHistory,
     mdiTimelapse,
     mdiWrench,
+    mdiDraw,
 } from '@mdi/js'
 
 const routes: AppRoute[] = [
@@ -86,13 +87,24 @@ const routes: AppRoute[] = [
         fullscreen: true,
     },
     {
+        name: 'plotter',
+        title: 'Plotter',
+        path: ROUTE_PATHS.plotter,
+        icon: mdiDraw,
+        component: () => import('../pages/Plotter.vue'),
+        alwaysShow: true,
+        showInNavi: true,
+        klipperIsConnected: true,
+        position: 55,
+    },
+    {
         name: 'gcodeviewer',
         title: 'G-Code Viewer',
         path: ROUTE_PATHS.gcodeviewer,
         icon: mdiVideo3d,
         component: () => import('../pages/Viewer.vue'),
         alwaysShow: true,
-        showInNavi: true,
+        showInNavi: false, // Plotter fork: replaced by /plotter
         position: 60,
         fullscreen: true,
     },

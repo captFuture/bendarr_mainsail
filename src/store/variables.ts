@@ -76,17 +76,15 @@ export const spoolmanRefreshInterval = 30_000
 /*
  * List of generic dashboard panels
  */
+// Plotter fork: filament/extruder panels (afc, extruder-control, spoolman, mmu) removed
 export const allDashboardPanels = [
-    'afc',
+    'plotter',
     'toolhead-control',
-    'extruder-control',
     'macros',
     'led-effects',
     'machine-settings',
     'miniconsole',
     'miscellaneous',
-    'spoolman',
-    'mmu',
     'temperature',
     'webcam',
 ]

@@ -43,8 +43,8 @@
                     {{ $t('Files.Preheat') }}
                 </v-list-item>
                 <v-list-item @click="view3D">
-                    <v-icon class="mr-1">{{ mdiVideo3d }}</v-icon>
-                    {{ $t('Files.View3D') }}
+                    <v-icon class="mr-1">{{ mdiDraw }}</v-icon>
+                    {{ $t('Plotter.ShowInPlotter') }}
                 </v-list-item>
                 <v-list-item @click="downloadFile">
                     <v-icon class="mr-1">{{ mdiCloudDownload }}</v-icon>
@@ -84,6 +84,7 @@ import {
     mdiPlaylistPlus,
     mdiFire,
     mdiVideo3d,
+    mdiDraw,
     mdiCloudDownload,
     mdiFileDocumentEditOutline,
     mdiRenameBox,
@@ -113,6 +114,7 @@ export default class StatusPanelGcodefilesEntry extends Mixins(BaseMixin, Contro
     mdiPlaylistPlus = mdiPlaylistPlus
     mdiFire = mdiFire
     mdiVideo3d = mdiVideo3d
+    mdiDraw = mdiDraw
     mdiCloudDownload = mdiCloudDownload
     mdiFileDocumentEditOutline = mdiFileDocumentEditOutline
     mdiRenameBox = mdiRenameBox
@@ -206,7 +208,7 @@ export default class StatusPanelGcodefilesEntry extends Mixins(BaseMixin, Contro
     }
 
     view3D() {
-        this.$router.push({ path: '/viewer', query: { filename: 'gcodes/' + this.item.filename } })
+        this.$router.push({ path: '/plotter', query: { filename: 'gcodes/' + this.item.filename } })
     }
 
     downloadFile() {

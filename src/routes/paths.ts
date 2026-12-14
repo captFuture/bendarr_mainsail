@@ -11,6 +11,7 @@ export const ROUTE_PATHS = {
     heightmap: '/heightmap',
     gcodefiles: '/files',
     gcodeviewer: '/viewer',
+    plotter: '/plotter',
     history: '/history',
     timelapse: '/timelapse',
     machine: '/config',
