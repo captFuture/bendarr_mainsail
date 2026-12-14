@@ -939,6 +939,9 @@
             },
             "Unknown": "Unbekannt"
         },
+        "PlotterPanel": {
+            "Headline": "Plotter"
+        },
         "SpoolmanPanel": {
             "ActiveSpool": "Aktive Rolle",
             "ChangeSpool": "Rolle wechseln",
@@ -1082,6 +1085,28 @@
             "SaveInfoHeadline": "Information"
         }
     },
+    "Plotter": {
+        "Cursor": "Cursor",
+        "DrawTravel": "Zeichnen / Leerfahrt",
+        "ErrorKlipperNotReady": "Klipper ist nicht bereit.",
+        "File": "G-Code-Datei",
+        "FileLoadError": "Datei konnte nicht geladen werden: {filename}",
+        "FitView": "Ansicht einpassen",
+        "FlipY": "Y nach oben",
+        "LiveProgress": "Live-Fortschritt",
+        "LoadCurrentPrint": "Aktuellen Druck laden",
+        "MotifSize": "Motivgröße",
+        "NoFile": "Keine Datei geladen – Datei oben auswählen oder aktuellen Druck laden.",
+        "OutOfBounds": "Das Motiv ragt über die Zeichenfläche ({width} × {height} mm) hinaus.",
+        "PenDown": "Stift unten",
+        "PenUp": "Stift oben",
+        "Progress": "Fortschritt (Zeichenstrecke)",
+        "Reload": "Neu laden",
+        "Segments": "Segmente",
+        "ShowInPlotter": "In Plotter-Ansicht zeigen",
+        "Title": "Plotter",
+        "TravelMoves": "Leerfahrten"
+    },
     "PowerDeviceChangeDialog": {
         "AreYouSure": "Bist du sicher?",
         "TurnDeviceOff": "{device} ausschalten",
@@ -1095,6 +1120,7 @@
         "Heightmap": "Heightmap",
         "History": "Verlauf",
         "Machine": "Maschine",
+        "Plotter": "Plotter",
         "Printers": "Drucker",
         "Timelapse": "Zeitraffer",
         "Webcam": "Webcam"

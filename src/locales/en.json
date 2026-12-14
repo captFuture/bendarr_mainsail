@@ -955,6 +955,9 @@
             },
             "Unknown": "Unknown"
         },
+        "PlotterPanel": {
+            "Headline": "Plotter"
+        },
         "SpoolmanPanel": {
             "ActiveSpool": "Active Spool",
             "ChangeSpool": "Change Spool",
@@ -1099,6 +1102,28 @@
             "SaveInfoHeadline": "Information"
         }
     },
+    "Plotter": {
+        "Cursor": "Cursor",
+        "DrawTravel": "Drawing / Travel",
+        "ErrorKlipperNotReady": "Klipper is not ready.",
+        "File": "G-Code file",
+        "FileLoadError": "Could not load file: {filename}",
+        "FitView": "Fit view",
+        "FlipY": "Y up",
+        "LiveProgress": "Live progress",
+        "LoadCurrentPrint": "Load current print",
+        "MotifSize": "Motif size",
+        "NoFile": "No file loaded – select a file above or load the current print.",
+        "OutOfBounds": "The motif extends beyond the drawing area ({width} × {height} mm).",
+        "PenDown": "Pen down",
+        "PenUp": "Pen up",
+        "Progress": "Progress (drawing distance)",
+        "Reload": "Reload",
+        "Segments": "Segments",
+        "ShowInPlotter": "Show in plotter view",
+        "Title": "Plotter",
+        "TravelMoves": "Travel moves"
+    },
     "PowerDeviceChangeDialog": {
         "AreYouSure": "Are you sure?",
         "TurnDeviceOff": "Turn {device} off",
@@ -1112,6 +1137,7 @@
         "Heightmap": "Heightmap",
         "History": "History",
         "Machine": "Machine",
+        "Plotter": "Plotter",
         "Printers": "Printers",
         "Timelapse": "Timelapse",
         "Webcam": "Webcam"

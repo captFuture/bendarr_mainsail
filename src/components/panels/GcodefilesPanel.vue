@@ -64,8 +64,8 @@
                     {{ $t('Files.Preheat') }}
                 </v-list-item>
                 <v-list-item @click="view3D(item)">
-                    <v-icon class="mr-1">{{ mdiVideo3d }}</v-icon>
-                    {{ $t('Files.View3D') }}
+                    <v-icon class="mr-1">{{ mdiDraw }}</v-icon>
+                    {{ $t('Plotter.ShowInPlotter') }}
                 </v-list-item>
                 <v-list-item @click="scanMetadata(item)">
                     <v-icon class="mr-1">{{ mdiMagnify }}</v-icon>
@@ -109,7 +109,7 @@ import {
     mdiMagnify,
     mdiPlay,
     mdiPlaylistPlus,
-    mdiVideo3d,
+    mdiDraw,
 } from '@mdi/js'
 
 @Component({
@@ -133,7 +133,7 @@ export default class GcodefilesPanel extends Mixins(BaseMixin, ControlMixin, Gco
     mdiMagnify = mdiMagnify
     mdiPlay = mdiPlay
     mdiPlaylistPlus = mdiPlaylistPlus
-    mdiVideo3d = mdiVideo3d
+    mdiDraw = mdiDraw
 
     /** Path (relative to the gcodes root) of the file of the start print and add batch to queue dialogs */
     activeFilePath: string | null = null
@@ -227,7 +227,7 @@ export default class GcodefilesPanel extends Mixins(BaseMixin, ControlMixin, Gco
     }
 
     view3D(item: FileStateGcodefile) {
-        this.$router.push({ path: '/viewer', query: { filename: `gcodes/${item.full_filename}` } })
+        this.$router.push({ path: '/plotter', query: { filename: `gcodes/${item.full_filename}` } })
     }
 
     scanMetadata(item: FileStateGcodefile) {

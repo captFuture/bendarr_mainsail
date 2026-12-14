@@ -4,7 +4,7 @@
     <v-card-text class="pa-0">
         <v-container class="py-0">
             <v-row class="text-center py-5" align="center">
-                <v-col class="col-3 pa-0">
+                <v-col class="pa-0" :class="hasExtruder ? 'col-3' : 'col-12'">
                     <template v-if="live_velocity !== null">
                         <v-tooltip top>
                             <template #activator="{ on, attrs }">
@@ -23,7 +23,7 @@
                         <span class="text-no-wrap">{{ requested_speed }} mm/s</span>
                     </template>
                 </v-col>
-                <v-col class="col-3 pa-0">
+                <v-col v-if="hasExtruder" class="col-3 pa-0">
                     <v-tooltip top>
                         <template #activator="{ on, attrs }">
                             <div v-bind="attrs" v-on="on">
@@ -37,7 +37,7 @@
                         <span>{{ $t('Panels.StatusPanel.Max') }}: {{ outputMaxFlow }}</span>
                     </v-tooltip>
                 </v-col>
-                <v-col class="col-3 pa-0">
+                <v-col v-if="hasExtruder" class="col-3 pa-0">
                     <v-tooltip top>
                         <template #activator="{ on, attrs }">
                             <div v-bind="attrs" v-on="on">
@@ -55,7 +55,7 @@
                         </span>
                     </v-tooltip>
                 </v-col>
-                <v-col class="col-3 pa-0 text-center">
+                <v-col v-if="hasExtruder" class="col-3 pa-0 text-center">
                     <v-tooltip top>
                         <template #activator="{ on, attrs }">
                             <div v-bind="attrs" class="text-center" v-on="on">
@@ -148,6 +148,10 @@ import type { GcodeMetadata } from '@/types/moonraker/FileManagerRPC'
 })
 export default class StatusPanelPrintstatusPrinting extends Mixins(BaseMixin, AfcMixin) {
     private maxFlow: number = 0
+
+    get hasExtruder(): boolean {
+        return (this.$store.getters['printer/extruders'] ?? []).length > 0
+    }
 
     get current_file(): Partial<GcodeMetadata> {
         return this.$store.state.printer.current_file ?? {}
