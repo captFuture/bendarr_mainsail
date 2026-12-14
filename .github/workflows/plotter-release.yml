@@ -1,0 +1,56 @@
+name: Plotter Release
+
+# Builds mainsail.zip and publishes a GitHub release when a tag like
+# v2.19.0-plotter.1 is pushed. Moonraker's update_manager (type: web,
+# repo: <owner>/mainsail) installs it from there.
+
+run-name: Plotter release ${{ github.ref_name }}
+
+on:
+  push:
+    tags:
+      - 'v*-plotter*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch repo
+        uses: actions/checkout@v7
+
+      - name: Install node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Set version from tag
+        shell: bash
+        run: npm version --no-git-tag-version --allow-same-version "${GITHUB_REF_NAME#v}"
+
+      - name: Build
+        run: npx vite build
+        env:
+          RELEASE_OWNER: ${{ github.repository_owner }}
+
+      - name: Show release_info.json
+        run: cat dist/release_info.json
+
+      - name: Zip build
+        shell: bash
+        run: cd dist && zip -r ../mainsail.zip ./ -x '**.DS_Store'
+
+      - name: Create release and upload build
+        uses: softprops/action-gh-release@v3
+        with:
+          name: ${{ github.ref_name }}
+          tag_name: ${{ github.ref_name }}
+          files: ./mainsail.zip
+          generate_release_notes: true
