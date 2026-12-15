@@ -20,7 +20,8 @@ export default function buildReleaseInfo(): PluginOption {
                 )
                 await releaseInfoFile.writeFile(
                     JSON.stringify({
-                        project_name: 'mainsail',
+                        // Plotter fork: name of the GitHub repo the release comes from
+                        project_name: process.env.RELEASE_PROJECT || 'mainsail',
                         // Plotter fork: owner of the GitHub repo the release comes from
                         project_owner: process.env.RELEASE_OWNER || 'mainsail-crew',
                         version: `v${version}`,

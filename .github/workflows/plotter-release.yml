@@ -1,8 +1,9 @@
 name: Plotter Release
 
 # Builds mainsail.zip and publishes a GitHub release when a tag like
-# v2.19.0-plotter.1 is pushed. Moonraker's update_manager (type: web,
-# repo: <owner>/mainsail) installs it from there.
+# v2.19.1-plotter.2 is pushed. Moonraker's update_manager (type: web,
+# repo: <owner>/<repo>) installs it from there. release_info.json gets the
+# repo owner and name, Moonraker compares them with its 'repo' option.
 
 run-name: Plotter release ${{ github.ref_name }}
 
@@ -39,6 +40,7 @@ jobs:
         run: npx vite build
         env:
           RELEASE_OWNER: ${{ github.repository_owner }}
+          RELEASE_PROJECT: ${{ github.event.repository.name }}
 
       - name: Show release_info.json
         run: cat dist/release_info.json
