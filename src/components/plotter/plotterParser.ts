@@ -5,7 +5,7 @@
  * drawing area), i.e. G-code coordinates plus the active SET_GCODE_OFFSET.
  * Understands the macros from macros.cfg: PEN_UP/PEN_DOWN/PEN_OUT, M280,
  * _PEN_MOVE_TO, START_PRINT, END_PRINT, GO_HOME, CANCEL_PRINT, G28,
- * SAFE_TRAVEL, SET_GCODE_OFFSET, CHANGE_PEN, M600, T0..T5, TOOL_CHANGE.
+ * SAFE_TRAVEL, SET_GCODE_OFFSET, CHANGE_PEN, M600, T0..T11, TOOL_CHANGE.
  */
 
 export interface PlotterParserOptions {
