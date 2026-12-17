@@ -107,9 +107,9 @@ import BaseMixin from '@/components/mixins/base'
 import Panel from '@/components/ui/Panel.vue'
 import { escapePath } from '@/plugins/helpers'
 import { parsePlotterGcode, PlotterParseResult, segmentsDone } from '@/components/plotter/plotterParser'
+import { penColor } from '@/components/plotter/penColors'
 import { mdiDraw, mdiFitToPageOutline, mdiPrinterPos, mdiRefresh } from '@mdi/js'
 
-const TOOL_COLORS = ['#1a1a1a', '#d32f2f', '#1565c0', '#2e7d32', '#ef6c00', '#6a1b9a', '#00838f', '#ad1457']
 const LS_KEY = 'mainsail-plotter-view'
 
 @Component({ components: { Panel } })
@@ -260,7 +260,7 @@ export default class PlotterViewPanel extends Mixins(BaseMixin) {
     }
 
     toolColor(t: number): string {
-        return TOOL_COLORS[t % TOOL_COLORS.length]
+        return penColor(t, this.toolName(t))
     }
 
     toolName(t: number): string | null {
@@ -630,7 +630,10 @@ export default class PlotterViewPanel extends Mixins(BaseMixin) {
         ctx.lineJoin = 'round'
         ctx.lineWidth = lineWidth
 
-        const tools = r.toolsUsed.length ? r.toolsUsed : [0]
+        // same order as in the file, so later pens cover earlier pens like on the paper
+        const order = r.toolChanges.map((change) => change.tool)
+        const tools = r.toolsUsed.length ? [...r.toolsUsed] : [0]
+        tools.sort((a, b) => order.indexOf(a) - order.indexOf(b))
         for (const t of tools) {
             const color = this.toolColor(t)
 
@@ -731,6 +734,7 @@ export default class PlotterViewPanel extends Mixins(BaseMixin) {
     width: 10px;
     height: 10px;
     margin-right: 6px;
+    border: 1px solid rgba(128, 128, 128, 0.7);
     border-radius: 2px;
 }
 </style>
