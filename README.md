@@ -1,3 +1,82 @@
+# Mainsail for pen plotters
+
+This is a fork of [Mainsail](https://github.com/mainsail-crew/mainsail) for polar drawing machines that run Klipper with
+the `makelangelo_klipper` macros. It replaces the 3D G-code viewer with a 2D plotter view and hides the parts of the
+interface that only make sense with an extruder. Everything else works as in Mainsail, whose original README
+[follows below](#getting-started).
+
+This fork is not supported by the Mainsail team. Please report problems with it in this repository.
+
+## Using the plotter view
+
+Open **Plotter** in the navigation, or use the plotter panel on the dashboard. Pick a file in the panel, or choose
+**Show in plotter view** in the menu of a G-code file. A running print is loaded automatically.
+
+- **Drawing:** pen-down lines are shown on the drawing area. Travel moves can be switched on.
+- **Live progress:** finished lines are solid and the remaining ones faint. The marker shows the position and whether the
+  pen is up or down.
+- **Navigation:** scroll to zoom, drag to pan, double-click to fit the view. **Y up** flips the vertical axis.
+- **Size check:** a warning appears if the drawing extends beyond the drawing area.
+- **Pen colors:** a STABILO Pen 68 number in the tool name sets the real color, for example
+  `TOOL_CHANGE T=0 NAME="68-46 black"`. Other tools get one of 12 default colors.
+
+### Values read from Klipper
+
+| Value             | Source                                                                    | Fallback     |
+| ----------------- | ------------------------------------------------------------------------- | ------------ |
+| Drawing area      | `draw_width` and `draw_height` of the toolhead or the `[printer]` section | 650 × 950 mm |
+| Pen angles        | `up_angle` and `down_angle` of the `_PEN_CONFIG` macro                    | 70° and 150° |
+| Current pen angle | `current_angle` of the `_PEN_STATE` macro                                 | Pen up       |
+| Arc resolution    | `resolution` in `[gcode_arcs]`                                            | 0.5 mm       |
+
+### Installation
+
+Add this to `moonraker.conf`, replacing an existing `[update_manager mainsail]` section, then restart Moonraker and
+update Mainsail in the update manager:
+
+```ini
+[update_manager mainsail]
+type: web
+channel: stable
+repo: captFuture/bendarr_mainsail
+path: ~/mainsail
+```
+
+If you used Mainsail before, your saved dashboard layout is kept. Use **Reset Layout** under **Dashboard** in the settings to get the plotter
+layout.
+
+## What is different from Mainsail
+
+| Change                                                                      | Where                                                                        |
+| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Plotter page and dashboard panel                                            | `src/pages/Plotter.vue`, `src/components/panels/Plotter*.vue`                |
+| G-code parser for the plotter macros                                        | `src/components/plotter/plotterParser.ts`                                    |
+| Pen color table                                                             | `src/components/plotter/penColors.ts`                                        |
+| 3D viewer hidden from the navigation, file menus open the plotter view      | `src/routes/index.ts`, `GcodefilesPanel.vue`, `GcodefilesEntry.vue`          |
+| Extruder, Spoolman, MMU and AFC panels removed, new default layouts         | `src/store/variables.ts`, `src/store/gui/index.ts`                           |
+| Flow, filament and layer values hidden in the status panel without extruder | `src/components/panels/Status/`                                              |
+| English and German texts                                                    | `src/locales/en.json`, `src/locales/de.json`                                 |
+| Releases for Moonraker's update manager                                     | `.github/workflows/plotter-release.yml`, `src/plugins/build-release_info.ts` |
+
+## Modifying it
+
+```bash
+npm ci
+cp .env.development.local.example .env.development.local
+npm run serve
+```
+
+Set `VUE_APP_HOSTNAME` in `.env.development.local` to the address of your machine. Git ignores this file, so leave
+`public/config.json` unchanged. Moonraker must allow the address of the dev server in `cors_domains`.
+
+- **Another macro:** add a `case` to the `switch` in `plotterParser.ts`.
+- **Another pen:** add its number and color to `penColors.ts`.
+
+Run `npm run format`, `npm run lint:fix` and `npm run test:unit` before you commit. To publish a release, push a tag such
+as `v2.19.1-plotter.3`. The workflow builds `mainsail.zip` and attaches it to a GitHub release.
+
+---
+
 <p align="center">
   <a>
     <img src="https://raw.githubusercontent.com/mainsail-crew/docs/master/assets/img/logo.png" alt='Mainsail logo' height="152">
